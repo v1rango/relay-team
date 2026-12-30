@@ -7,7 +7,7 @@
 Vendor-neutral · Test-gated · Token-aware · Zero dependencies
 
 <p>
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.0-0a0a0a?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.1-0a0a0a?style=flat-square" />
   <img alt="Skill" src="https://img.shields.io/badge/Agent%20Skill-SKILL.md-0a0a0a?style=flat-square" />
   <img alt="Python" src="https://img.shields.io/badge/CLI-Python%203.10%2B-0a0a0a?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-0a0a0a?style=flat-square" />
