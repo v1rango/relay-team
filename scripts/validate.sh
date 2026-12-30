@@ -36,7 +36,8 @@ echo "==> Running route.py self-tests"
 python3 scripts/route.py --self-test
 
 echo "==> Smoke testing route.py CLI output"
-python3 scripts/route.py --category feature --risk medium --files 3 --quota 60 --json | grep -q '"topology": "disjoint-fan-out"' \
+ROUTE_JSON="$(python3 scripts/route.py --category feature --risk medium --files 3 --quota 60 --json)"
+python3 -c 'import json,sys; d=json.loads(sys.stdin.read()); assert d["topology"]=="disjoint-fan-out"; assert d["parallel_cap"]==3' <<< "$ROUTE_JSON" \
   || fail "Unexpected route.py JSON output"
 
 echo "PASS: relay-team validation succeeded"

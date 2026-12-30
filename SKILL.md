@@ -47,8 +47,8 @@ Use `python3 scripts/route.py` when scoring ambiguous tasks. See `references/EFF
 1. Run subtask at its routed tier (e.g., `T1` or `T2`).
 2. Check the **Gate** (tests, linter, build, or acceptance criteria).
 3. **If failed once** with a clear local error → send the exact error back to the *same* worker (1 retry, same tier).
-4. **If failed twice** on the same subtask → **escalate one tier** (`T1→T2` or `T2→T3`) with a **compact failure digest** (never paste the whole transcript).
-5. **Hard stop at 2 escalations** → pause and ask the user with the concrete blocker, attempted fixes, and options.
+4. **If failed twice** on the same subtask → **escalate one tier** (max **1 tier escalation** per subtask: initial → 1 retry → 1 escalated attempt) with a **compact failure digest**. If quota < 20% on a non-high-risk task, pause and ask the user instead of silently escalating to `T3`.
+5. **Hard stop after 3 total attempts** → pause and ask the user with the concrete blocker, attempted fixes, and options.
 
 ## 3. Compact Brief Contract
 
@@ -80,7 +80,7 @@ Advance a team only when the current stage's gate is green:
 - **Reuse an idle worker** for follow-ups on the same context instead of spawning a fresh worker.
 - **Cap parallel fan-out** at 3–5 workers unless sharding uniform independent items.
 - **Reserve `T3 / high`** for planning, hard debugging, and final verification — never for bulk reading or mechanical edits.
-- **Respect live quotas** (for example via [CapWatch](https://github.com/v1rango/capwatch)): drop to `T1/T2` or sequential mode when 5-hour remaining quota drops below ~25%.
+- **Respect live quotas** (for example via [CapWatch](https://github.com/v1rango/capwatch)): cap parallel workers at 2 when remaining quota is 20–44%, and switch to sequential mode (avoiding automatic `T3` escalations on non-high-risk tasks) below 20%.
 
 Full budget policies and return schemas live in `references/TOKEN-BUDGET.md`.
 

@@ -1,6 +1,6 @@
 # Benchmark: Single Heavy Agent vs `relay-team`
 
-> **Note:** Illustrative cost-model estimate derived from the tier weights in `scripts/route.py` (`T1 = 1×`, `T2 = 4×`, `T3 = 12×`) and real-world orchestration traces. Replace with your own measured runs as you test across runtimes.
+> **Note:** Illustrative **cost-model calculation** (not a live measured trace) based on the tier weights in `scripts/route.py` (`T1 = 1×`, `T2 = 4×`, `T3 = 12×`) and zero coordination overhead. Replace with measured runs as you benchmark across runtimes.
 
 ## Scenario A: Multi-Language Feature Across 3 Files
 - **Single `T3 / high` agent:**
@@ -19,4 +19,4 @@
 ## Key Takeaways
 - Even in the **high-risk escalated** case, keeping scouting and verification on `T1` and bounded building on `T2` delivers **~71% lower relative compute cost** than running every step at `T3 / high`.
 - Disjoint parallel fan-out also cuts wall-clock duration when editing 2–5 independent files.
-- Reproducible via `scripts/route.py --category <cat> --risk <risk> --files <n> --json`.
+- Tier weights (`1 / 4 / 12`) are inspectable via `scripts/route.py --category <cat> --risk <risk> --files <n> --json`; phase split (`20/8/52/20`) is illustrative only.
